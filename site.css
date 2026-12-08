@@ -1182,4 +1182,13 @@ em, i, cite, address, dfn { font-style: normal; }
   .kid-remove { align-self: center; margin-bottom: var(--s3); }
 }
 .tour-kids[hidden], .tour-summary[hidden], .kid-add[hidden] { display: none; }
-.tour-start input[type="date"] { cursor: pointer; }
+/* iPhone Safari gives date inputs a built-in minimum width (and its own height), which pushed this box past
+   the card's edge. Strip the native look so it lines up with the other fields, and add a calendar icon,
+   since iOS shows an empty date box with no placeholder. */
+.field input[type="date"] {
+  display: block; min-width: 0; max-width: 100%; height: 52px; text-align: left; cursor: pointer;
+  -webkit-appearance: none; appearance: none; padding-right: 48px;
+  background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='18' height='18'><path fill='%2326232E' d='M208 34h-26V24a6 6 0 0 0-12 0v10H86V24a6 6 0 0 0-12 0v10H48a14 14 0 0 0-14 14v160a14 14 0 0 0 14 14h160a14 14 0 0 0 14-14V48a14 14 0 0 0-14-14ZM48 46h26v10a6 6 0 0 0 12 0V46h84v10a6 6 0 0 0 12 0V46h26a2 2 0 0 1 2 2v34H46V48a2 2 0 0 1 2-2Zm160 164H48a2 2 0 0 1-2-2V94h164v114a2 2 0 0 1-2 2Z'/></svg>") right 16px center / 18px no-repeat;
+}
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; width: 32px; height: 32px; margin-right: -36px; cursor: pointer; }
