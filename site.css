@@ -1192,3 +1192,8 @@ em, i, cite, address, dfn { font-style: normal; }
 }
 .field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .field input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; width: 32px; height: 32px; margin-right: -36px; cursor: pointer; }
+
+/* Careers: shown instead of the positions list when there are no open roles. */
+.positions-empty { max-width: 720px; }
+.positions-empty-inner { display: flex; align-items: center; gap: var(--s4); padding: var(--s6); border-radius: 8px; background: var(--white); font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+.positions-empty-inner .i { flex: none; width: 32px; height: 32px; color: var(--accent); }
