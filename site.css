@@ -172,11 +172,16 @@ ul, ol { margin: 0; padding: 0; }
 .brand-word-light { display: none; }
 @media (hover: hover) { .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.04); } }
 @media (max-width: 767px) { .brand-mark { height: 50px; } .brand-word img { height: 38px; } }
-/* Small phones: the menu button shows only its icon (it keeps its "Open menu" name), so the logo can stay large. */
-@media (max-width: 420px) {
-  .brand-mark { height: 42px; } .brand-word img { height: 30px; } .brand { gap: 6px; }
-  .menu-toggle { width: 44px; padding: 0; }
+/* Phones: the menu button shows only its icon (it keeps its "Open menu" name) so it never crowds the
+   wordmark, and the bar gets even padding: 12px around the button matches its 12px from top and bottom. */
+@media (max-width: 767px) {
+  .header-bar { padding: 0 12px 0 16px; gap: var(--s4); }
+  .brand { min-width: 0; }
+  .menu-toggle { flex: none; width: 44px; padding: 0; }
   .menu-toggle-label { display: none; }
+}
+@media (max-width: 440px) {
+  .brand-mark { height: 42px; } .brand-word img { height: 30px; } .brand { gap: 6px; }
 }
 @media (max-width: 350px) { .brand-mark { height: 36px; } .brand-word img { height: 24px; } }
 .site-nav { display: flex; align-items: center; gap: var(--s4); }
