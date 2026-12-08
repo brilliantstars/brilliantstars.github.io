@@ -249,7 +249,11 @@
         .then(function () { form.classList.remove('is-sending'); });
     });
     var fromHash = function () { var id = location.hash.slice(1); if (id) openRole(id); };
-    fromHash();
+    // Back from FormSubmit (/career/?applied=1): show the thank-you, then tidy the address.
+    if (/[?&]applied=1/.test(location.search)) {
+      history.replaceState(null, '', location.pathname);
+      view(sentView); panel.showModal(); document.body.style.overflow = 'hidden';
+    } else fromHash();
     window.addEventListener('hashchange', fromHash);
   }
 
