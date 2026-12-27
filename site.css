@@ -1195,4 +1195,5 @@ em, i, cite, address, dfn { font-style: normal; }
 .facts-band + .section.home-place { padding-top: clamp(24px, 3vw, 40px); }
 /* Program cards: the name shares its line with the outlined number, so keep them apart on phones. */
 @media (max-width: 479px) { .stack-no { top: 24px; font-size: 2.5rem; } .stack-body h3 { padding-right: 56px; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .stack-body h3 { font-size: 2.75rem; } }
+@media (min-width: 768px) and (max-width: 1279px) { .stack-body h3 { font-size: clamp(2rem, 4.2vw, 2.75rem); } }
+@media (min-width: 768px) and (max-width: 1023px) { .stack-no { top: 32px; font-size: 3rem; } }
