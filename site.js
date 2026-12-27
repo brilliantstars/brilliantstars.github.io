@@ -103,20 +103,7 @@
     });
   });
 
-  /* ---------- Gallery: chapter filter + lightbox (arrows, Escape, swipe) ---------- */
-  var filter = document.querySelector('.album-filter');
-  if (filter) {
-    filter.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-filter]');
-      if (!b) return;
-      var f = b.getAttribute('data-filter');
-      filter.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      document.querySelectorAll('.album-chapter').forEach(function (c) {
-        c.hidden = f !== 'all' && c.getAttribute('data-chapter') !== f;
-        if (!c.hidden) settle(c);
-      });
-    });
-  }
+  /* ---------- Gallery: lightbox (arrows, Escape, swipe) ---------- */
   var lb = document.getElementById('lightbox');
   if (lb && typeof lb.showModal === 'function') {
     var lbImg = lb.querySelector('img'), lbTitle = lb.querySelector('.lb-title'), lbCount = lb.querySelector('.lb-count');
