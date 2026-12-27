@@ -1193,9 +1193,3 @@ em, i, cite, address, dfn { font-style: normal; }
 @media (max-width: 767px) { .page-cover--photo { height: clamp(320px, 52vh, 480px); } }
 /* Homepage: breathing room between the facts band and the photo strip below it. */
 .facts-band + .section.home-place { padding-top: clamp(24px, 3vw, 40px); }
-/* Subject headers (the page's subject above its big title): large and plain, not a tiny spaced-out label.
-   Step and status labels (Step 1 of 2, Tour booked) stay small. */
-.eyebrow.subject { font: 800 clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; }
-.eyebrow.subject .eyebrow-star { width: 20px; height: 20px; }
-.video-hero .eyebrow.subject { font-size: clamp(1.125rem, 1rem + .7vw, 1.625rem); margin-bottom: var(--s3); }
-.video-hero .eyebrow.subject .eyebrow-star { width: 16px; height: 16px; }
