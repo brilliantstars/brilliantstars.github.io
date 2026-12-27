@@ -452,7 +452,7 @@ html:not(.js) .is-home .header-skip { display: none; }
 
 /* ----------------------------- FAQ & details ---------------------------- */
 .faq-grid { display: grid; gap: var(--s7); }
-.faq-side h2 { margin-bottom: var(--s6); }
+.faq-side h2, .faq-main h2 { margin-bottom: var(--s6); }
 .faq { display: grid; gap: var(--s3); }
 .faq-item { border-radius: var(--r-tray); background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
 .faq-item[open] { background: var(--white); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft); }
@@ -1197,3 +1197,11 @@ em, i, cite, address, dfn { font-style: normal; }
 @media (max-width: 479px) { .stack-no { top: 24px; font-size: 2.5rem; } .stack-body h3 { padding-right: 56px; } }
 @media (min-width: 768px) and (max-width: 1279px) { .stack-body h3 { font-size: clamp(2rem, 4.2vw, 2.75rem); } }
 @media (min-width: 768px) and (max-width: 1023px) { .stack-no { top: 32px; font-size: 3rem; } }
+/* Homepage Q&A: the heading sits over the questions; the contact card goes beside them (below them on phones). */
+@media (min-width: 1024px) {
+  .home-faq .faq-grid { row-gap: var(--s6); }
+  .home-faq .faq-main { display: contents; }
+  .home-faq .faq-main h2 { grid-area: 1 / 2; margin-bottom: 0; }
+  .home-faq .faq { grid-area: 2 / 2; }
+  .home-faq .faq-side { grid-area: 2 / 1; }
+}
