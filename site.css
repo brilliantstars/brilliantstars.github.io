@@ -1198,7 +1198,7 @@ em, i, cite, address, dfn { font-style: normal; }
 .positions-empty-inner { display: flex; align-items: center; gap: var(--s4); padding: var(--s6); border-radius: 8px; background: var(--white); font-size: 1.125rem; font-weight: 600; color: var(--ink); }
 .positions-empty-inner .i { flex: none; width: 32px; height: 32px; color: var(--accent); }
 
-/* Our Approach: the photograph alone at the top, no card over it. */
+/* Our Approach and Programs: the photograph alone at the top, no card over it. */
 .page-cover--photo { height: clamp(420px, 76vh, 820px); padding: 0; }
 .page-cover--photo .cover-media { position: absolute; height: auto; }
 @media (max-width: 767px) { .page-cover--photo { height: clamp(320px, 52vh, 480px); } }
