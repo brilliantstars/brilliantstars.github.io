@@ -12,7 +12,8 @@
 
   /* ---------- Homepage video hero ----------
      The film is muted, gentle and loops, so it plays even with reduced motion (this school's own PCs report
-     reduced motion by default); the pause button stops it, and that choice lasts for the visit. */
+     reduced motion by default); the pause button stops it, and that choice lasts for the visit.
+     While the hero sits under the header, the header turns light-on-dark (html.on-film). */
   var hero = document.querySelector('.video-hero');
   if (hero) {
     var vid = hero.querySelector('video');
@@ -35,6 +36,10 @@
         if (es[0].isIntersecting) setPaused(false); else vid.pause();
       }).observe(hero);
     }
+    var onFilm = function () { doc.classList.toggle('on-film', hero.getBoundingClientRect().bottom > 72); };
+    onFilm();
+    window.addEventListener('scroll', onFilm, { passive: true });
+    window.addEventListener('resize', onFilm);
   }
 
   /* ---------- Header: solid once the page has scrolled ---------- */
@@ -285,6 +290,15 @@
         M.scroll(M.animate(img, { scale: [1.18, 1] }, { ease: 'linear' }), { target: el, offset: ['start end', 'start 25%'] });
       }
     });
+    // Program stack: each card settles back as the next one slides over it.
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      var cards = document.querySelectorAll('.stack-card');
+      Array.prototype.forEach.call(cards, function (card, i) {
+        var next = cards[i + 1];
+        if (!next) return;
+        M.scroll(M.animate(card.querySelector('.stack-bezel'), { scale: [1, 0.93] }, { ease: 'linear' }), { target: next, offset: ['start end', 'start start'] });
+      });
+    }
     // Invitation: the two photo columns drift at different speeds.
     document.querySelectorAll('[data-drift]').forEach(function (col) {
       var d = parseFloat(col.getAttribute('data-drift')) || 1;
