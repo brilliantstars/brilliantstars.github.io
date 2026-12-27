@@ -1191,3 +1191,5 @@ em, i, cite, address, dfn { font-style: normal; }
 .page-cover--photo { height: clamp(420px, 76vh, 820px); padding: 0; }
 .page-cover--photo .cover-media { position: absolute; height: auto; }
 @media (max-width: 767px) { .page-cover--photo { height: clamp(320px, 52vh, 480px); } }
+/* Homepage: breathing room between the facts band and the photo strip below it. */
+.facts-band + .section.home-place { padding-top: clamp(24px, 3vw, 40px); }
